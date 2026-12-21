@@ -4237,5 +4237,6 @@ document.addEventListener('click',function(e){
 })();
 
 </script>
+<script>/* 2026-12-21 홈일 때 주소창 #/ 지우기(상세 페이지 #/hospital 등은 그대로) */(function(){function c(){if(location.hash==='#/'||location.hash==='#'){history.replaceState(null,'',location.pathname+location.search)}}c();addEventListener('hashchange',function(){setTimeout(c,0)})})();</script>
 </body>
 </html>
