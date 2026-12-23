@@ -3270,22 +3270,81 @@ tr.insertBefore(tr.lastElementChild,tr.firstElementChild);mark();play();})();</s
 
 
 <!-- 6. ADMISSION GUIDE: 단계 + 한눈에 보기 (소프트 화이트) · 상세는 펼쳐 보기 -->
-<section class="sm-sec sm-soft" id="admission" aria-labelledby="sm-adm-title">
+<section class="sm-sec sm-soft adm2" id="admission" aria-labelledby="sm-adm-title">
   <div class="sm-wrap">
+<style>
+#admission.adm2{padding-top:0}
+.adm-dk{position:relative;padding:118px 0 104px;margin-bottom:96px;background:#0F2536;box-shadow:0 0 0 100vmax #0F2536;clip-path:inset(0 -100vmax);color:#fff;text-align:center}
+.adm-dk .sm-eyebrow{color:#F6D572;text-align:center;justify-content:center}.adm-dk .sm-eyebrow:before,.adm-dk .sm-eyebrow:after{display:none}
+.adm-dk .sm-title{color:#fff;text-align:center;margin-left:auto;margin-right:auto}
+.adm-dk .sm-title:after{content:"";display:block;width:44px;height:3px;border-radius:3px;background:var(--pink,#E4498C);margin:26px auto 0}
+.adm-dk .sm-lead{color:#C9D6E2;text-align:center;margin-left:auto;margin-right:auto;max-width:640px}
+.adm-tabs{display:inline-flex;gap:6px;margin:56px auto 0;padding:6px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.adm-tabs button{font:inherit;border:0;cursor:pointer;border-radius:999px;padding:12px 24px;background:transparent;color:#C9D6E2;font-size:15.5px;font-weight:700;transition:background .2s,color .2s}
+.adm-tabs button span{font-weight:500;font-size:13px;opacity:.75;margin-left:4px}
+.adm-tabs button[aria-selected=true]{background:#fff;color:#163449}
+.adm-pn[hidden]{display:none}
+.adm-pn.on{animation:admIn .35s ease}
+@keyframes admIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.adm-steps.n4{grid-template-columns:repeat(4,1fr);max-width:960px;margin-left:auto;margin-right:auto}
+.adm-steps.n4:before{left:12.5%;right:12.5%}
+@media(prefers-reduced-motion:reduce){.adm-pn.on{animation:none}}
+.adm-steps{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:0 18px;position:relative}
+.adm-steps:before{content:"";position:absolute;top:26px;left:calc(100%/12);right:calc(100%/12);height:2px;background:linear-gradient(90deg,#3E6E92,#8E7B9E 55%,#D8B45A)}
+.adm-steps li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
+.adm-n{position:relative;z-index:1;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#24577A;color:#fff;font:800 20px/1 var(--s-sans,sans-serif);box-shadow:0 0 0 6px #0F2536}
+.adm-steps li:last-child .adm-n{background:#D8B45A;color:#0F2536}
+.adm-steps em{margin-top:22px;font-style:normal;font-size:12.5px;font-weight:800;letter-spacing:.14em;color:#F49AC1}
+.adm-steps h3{margin:8px 0 0;font-family:var(--s-sans);font-size:18.5px;font-weight:800;color:#fff;letter-spacing:-.02em;word-break:keep-all}
+.adm-steps small{display:block;margin-top:6px;font-size:12.5px;color:#8FA7BC}
+.adm-steps p{margin:10px 0 0!important;font-size:14.5px;line-height:1.7;color:#D5E0EA;word-break:keep-all}
+.adm-card{margin:64px auto 0;max-width:1080px;background:#fff;color:var(--ink,#1B2530);border-radius:24px;padding:44px 48px 40px;text-align:left;box-shadow:0 30px 60px -30px rgba(0,0,0,.55)}
+.adm-card h3{margin:0;font-family:var(--s-sans);font-size:22px;font-weight:800;color:var(--ink,#1B2530)}
+.adm-card dl{margin:22px 0 0;border-top:1px solid var(--line,#DCE3E9)}
+.adm-card dl div{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:17px 0;border-bottom:1px solid var(--line,#DCE3E9)}
+.adm-card dt{font-weight:800;font-size:15.5px;color:var(--navy,#163449)}
+.adm-card dd{margin:0;font-size:16px;line-height:1.7;color:var(--ink-2,#3B4852)}
+.adm-card dd b{color:var(--ink,#1B2530)}
+.adm-card .sm-formula{margin:24px 0 0;padding:14px 18px;border-radius:12px;background:var(--pink-tint,#FCE9F1);color:#A82C66;font-weight:700}
+.adm-card .sm-formula+p{margin:10px 0 0;font-size:14px;color:var(--ink-3,#56636D)}
+.adm-card .sm-facts-btn{display:flex;width:max-content;margin:24px auto 0;padding:14px 34px;border-radius:999px}
+.adm-dk .sm-cta-line{margin-top:44px;justify-content:center;border:0;color:#fff}
+.adm-dk .sm-cta-line p{color:#D5E0EA}
+.adm-dk .sm-cta-line .sm-btn{background:#fff;color:#163449!important;border-color:#fff}.adm-dk .sm-cta-line .sm-btn:hover{background:#F6D572;border-color:#F6D572}
+@media(max-width:1100px){.adm-steps h3{font-size:16.5px}.adm-steps p{font-size:13.5px}}
+@media(max-width:900px){
+.adm-tabs{display:flex;flex-direction:column;width:100%;margin-top:40px;border-radius:18px;gap:4px}
+.adm-tabs button{padding:12px 10px;font-size:15px;border-radius:13px;white-space:nowrap}
+.adm-tabs button span{display:none}
+.adm-steps.n4{margin-left:0;margin-right:0}
+.adm-dk{padding:76px 0 64px;margin-bottom:64px}
+.adm-steps{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:32px 0 0;padding:0 0 6px;scroll-padding:0 13%;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.adm-steps::-webkit-scrollbar{display:none}
+.adm-steps:before{display:none}
+.adm-steps li{flex:0 0 74%;scroll-snap-align:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:26px 20px 24px}
+.adm-n{width:46px;height:46px;font-size:18px;box-shadow:none}
+.adm-steps em{margin-top:16px}
+.adm-dots{display:flex;justify-content:center;gap:7px;margin-top:18px}
+.adm-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.28);transition:background .2s,width .2s}
+.adm-dots i.on{width:20px;border-radius:4px;background:#F6D572}
+.adm-card{margin-top:40px;padding:30px 20px 26px;border-radius:20px}
+.adm-card h3{font-size:19px}
+.adm-card dl div{grid-template-columns:78px 1fr;gap:12px;padding:14px 0}
+.adm-card dt{font-size:14.5px}.adm-card dd{font-size:15px}
+.adm-card .sm-facts-btn{width:100%}
+.adm-dk .sm-cta-line{flex-direction:column;gap:14px;margin-top:36px}
+}
+@media(min-width:901px){.adm-dots{display:none}}
+</style>
+  <div class="adm-dk">
     <p class="sm-eyebrow sm-up">Admission Guide</p>
     <h2 class="sm-title sm-up" id="sm-adm-title">상담부터 자격 취득까지,<br>차근차근 안내해 드려요.</h2>
     <p class="sm-lead sm-up">국비지원과 교육비 환급은 개인별 조건에 따라 달라집니다. 상담 때 지금 상황에 맞춰 확인해 드립니다.</p>
-    <div class="sm-guide">
-      <ol class="sm-flow sm-up">
-        <li><small>수강생 · 교육원</small><h3>상담 및 과정 선택</h3><p>전화나 카카오톡으로 지금 상황을 알려 주시면, 맞는 과정과 개강 일정을 안내해 드립니다.</p></li>
-        <li><small>수강생</small><h3>수강 신청</h3><p>과정과 개강일을 정하고 수강을 신청합니다. 필요한 서류는 상담 때 알려 드립니다.</p></li>
-        <li><small>수강생 · 교육원</small><h3>교육비·국비지원 확인</h3><p>내일배움카드 적용과 훈련장려금 요건을 함께 확인합니다. 카드가 없으면 발급 절차부터 안내합니다.</p></li>
-        <li><small>교육원</small><h3>교육 및 실습</h3><p>이론·실기 수업 240시간을 마친 뒤, 협약 실습기관에서 현장실습 80시간을 진행합니다.</p></li>
-        <li><small>수강생</small><h3>국가시험</h3><p>한국보건의료인국가시험원이 시행하는 컴퓨터 시험(CBT)에 응시합니다. 모의시험과 접수 안내를 함께합니다.</p></li>
-        <li><small>교육원</small><h3>자격 취득 및 진로 안내</h3><p>수료 후 구인 정보 공유, 가족요양 절차 안내 등 다음 선택을 함께 살펴 드립니다.</p></li>
-      </ol>
-      <aside class="sm-facts sm-up" id="next" aria-label="개강·교육비 한눈에 보기">
-        <h3>개강·교육비 한눈에 보기</h3>
+    <div class="adm-tabs sm-up" role="tablist" aria-label="과정 고르기"><button type="button" role="tab" aria-selected="true" data-p="0">요양보호사 <span>320시간 과정</span></button><button type="button" role="tab" aria-selected="false" data-p="1">병원동행매니저·생활지원사 <span>하루 과정</span></button></div>
+    <div class="adm-pn on" role="tabpanel"><ol class="adm-steps"><li><span class="adm-n" aria-hidden="true">1</span><em>STEP 01</em><h3>상담 및 과정 선택</h3><small>수강생 · 교육원</small><p>전화나 카카오톡으로 지금 상황을 알려 주시면, 맞는 과정과 개강 일정을 안내해 드립니다.</p></li><li><span class="adm-n" aria-hidden="true">2</span><em>STEP 02</em><h3>수강 신청</h3><small>수강생</small><p>과정과 개강일을 정하고 수강을 신청합니다. 필요한 서류는 상담 때 알려 드립니다.</p></li><li><span class="adm-n" aria-hidden="true">3</span><em>STEP 03</em><h3>교육비·국비지원 확인</h3><small>수강생 · 교육원</small><p>내일배움카드 적용과 훈련장려금 요건을 함께 확인합니다. 카드가 없으면 발급 절차부터 안내합니다.</p></li><li><span class="adm-n" aria-hidden="true">4</span><em>STEP 04</em><h3>교육 및 실습</h3><small>교육원</small><p>이론·실기 수업 240시간을 마친 뒤, 협약 실습기관에서 현장실습 80시간을 진행합니다.</p></li><li><span class="adm-n" aria-hidden="true">5</span><em>STEP 05</em><h3>국가시험</h3><small>수강생</small><p>한국보건의료인국가시험원이 시행하는 컴퓨터 시험(CBT)에 응시합니다. 모의시험과 접수 안내를 함께합니다.</p></li><li><span class="adm-n" aria-hidden="true">6</span><em>STEP 06</em><h3>자격 취득 및 진로 안내</h3><small>교육원</small><p>수료 후 구인 정보 공유, 가족요양 절차 안내 등 다음 선택을 함께 살펴 드립니다.</p></li></ol>
+    <div class="adm-dots" aria-hidden="true"></div>
+    <div class="adm-card sm-up" id="next" aria-label="개강·교육비 한눈에 보기">
+      <h3>개강·교육비 한눈에 보기</h3>
         <dl>
           <div><dt>다음 개강</dt><dd><b>27기 · 2027년 1월 5일(화) 개강</b><br>3월 10일(수)까지 · 09:10~16:30 · 총 44일</dd></div>
           <div><dt>운영반</dt><dd>주간 신규양성반 · 자격증 소지자 감면반(야간, 개설 일정 별도 공지)</dd></div>
@@ -3298,12 +3357,20 @@ tr.insertBefore(tr.lastElementChild,tr.firstElementChild);mark();play();})();</s
         <p class="sm-formula">카드 결제 792,000원 → 요건 충족 시 전액 환급 + 장려금</p>
         <p>결제 금액에서 바로 빠지는 것이 아니라, 조건을 충족한 경우 따로 받습니다. 적용 여부는 개인별로 다릅니다.</p>
         <a class="sm-btn sm-facts-btn" href="tel:0312621514">개강일·교육비 전화 문의</a>
-      </aside>
-    </div>
+    </div></div>
+    <div class="adm-pn" role="tabpanel" hidden><ol class="adm-steps n4"><li><span class="adm-n" aria-hidden="true">1</span><em>STEP 01</em><h3>전화 신청</h3><p>031-262-1514로 전화해 교육 날짜를 정하고 신청합니다.</p></li><li><span class="adm-n" aria-hidden="true">2</span><em>STEP 02</em><h3>자격증 발급비 입금</h3><p>자격증 발급비 15만 원(2종)을 입금하면 신청이 확정됩니다.</p></li><li><span class="adm-n" aria-hidden="true">3</span><em>STEP 03</em><h3>5시간 교육 · 당일 시험</h3><p>하루 5시간 수업을 모두 마친 뒤, 그날 바로 시험을 봅니다.</p></li><li><span class="adm-n" aria-hidden="true">4</span><em>STEP 04</em><h3>자격증 발급</h3><p>합격하면 병원동행매니저·생활지원사 자격증 2종이 발급됩니다.</p></li></ol>
+    <div class="adm-dots" aria-hidden="true"></div>
+    <div class="adm-card" aria-label="병원동행매니저·생활지원사 한눈에 보기">
+      <h3>하루 과정 한눈에 보기</h3>
+        <dl><div><dt>다음 교육</dt><dd><b>2027년 1월 30일(토) 09:00~14:00</b><br>하루 5시간 · 수업 후 당일 시험</dd></div><div><dt>받는 자격</dt><dd>병원동행매니저 · 생활지원사<br>등록 민간자격 2종(국가자격 아님)</dd></div><div><dt>비용</dt><dd>자격증 발급비 15만 원(2종)</dd></div><div><dt>신청</dt><dd>전화 신청 후 발급비 입금으로 확정</dd></div><div><dt>준비물</dt><dd>신분증 · 증명사진 1장</dd></div></dl>
+        <a class="sm-btn sm-facts-btn" href="tel:0312621514">하루 과정 전화 신청</a>
+    </div></div>
     <div class="sm-cta-line sm-up">
       <p>내 교육비와 지원 조건, 상담 때 확인해 드려요.</p>
       <a class="sm-btn" href="tel:0312621514">전화로 수강 상담 <span aria-hidden="true">031-262-1514</span></a>
     </div>
+  </div>
+<script>(function(){document.querySelectorAll('.adm-pn').forEach(function(pn){var u=pn.querySelector('.adm-steps'),d=pn.querySelector('.adm-dots');if(!u||!d)return;var L=u.children,i;for(i=0;i<L.length;i++)d.appendChild(document.createElement('i'));function m(){var c=u.scrollLeft+u.clientWidth/2,b=0,bd=1e9;for(var j=0;j<L.length;j++){var x=L[j].offsetLeft+L[j].offsetWidth/2-u.offsetLeft,v=Math.abs(x-c);if(v<bd){bd=v;b=j}}for(j=0;j<d.children.length;j++)d.children[j].classList.toggle('on',j===b)}u.addEventListener('scroll',m,{passive:true});addEventListener('resize',m);pn._m=m;m()});var B=document.querySelectorAll('.adm-tabs button'),P=document.querySelectorAll('.adm-pn');B.forEach(function(b){b.addEventListener('click',function(){var k=+b.dataset.p;B.forEach(function(x,i){x.setAttribute('aria-selected',i===k)});P.forEach(function(p,i){p.hidden=i!==k;p.classList.toggle('on',i===k);if(i===k){var s=p.querySelector('.adm-steps');if(s)s.scrollLeft=0;p._m&&p._m()}})})})})();</script>
     <!-- 월별 교육 일정·교육비 (로컬핀) -->
 <div class="shc" id="shc"><style>
 .shc{margin:56px auto 8px;max-width:1000px;text-align:left}
