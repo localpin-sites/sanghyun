@@ -181,6 +181,7 @@
 .sh3-ph::after{background:radial-gradient(ellipse 44% 100% at 50% 50%,rgba(18,38,50,.96),rgba(18,38,50,.88) 50%,rgba(18,38,50,.66) 100%),linear-gradient(180deg,transparent 55%,rgba(14,29,38,.7))}
 .sh3-fl i:nth-child(1){left:28%}.sh3-fl i:nth-child(2){left:71%}.sh3-fl i:nth-child(3){left:20%}.sh3-fl i:nth-child(4){left:77%}.sh3-fl i:nth-child(5){left:85%}.sh3-fl i:nth-child(6){left:8%}.sh3-fl i:nth-child(9){left:33%}.sh3-fl i:nth-child(10){left:67%}
 }
+@media(min-width:761px){.sh3-s.vB{min-height:520px}.vB .sh3-v{padding-bottom:50px}}
 @media(prefers-reduced-motion:reduce){.sh3-fl{display:none}.sh3 *{animation:none!important;transition:none!important}.sh3-conf{display:none}}
 </style>
 </head>
@@ -3026,6 +3027,7 @@ body.sm-calm .sm-up.sm-in { transform: none; transition: opacity .8s ease; }
 .sm .cv-n{font-size:13px;margin:12px 0 14px;letter-spacing:-.02em}.sm .cv-btn{font-size:16px;padding:12px}.sm .cv-more{font-size:14.5px}
 .cv-ctl{margin-bottom:44px}
 }
+@media(max-width:389px){.cv-m{gap:8px 6px}.cv-m li{font-size:12.8px;gap:4px;letter-spacing:-.04em}.cv-m svg{width:15px;height:15px}}
 @media(max-width:360px){.cv{width:calc(100% - 24px)}.cv-bd{padding-inline:14px}#programs .cv h3{font-size:18.5px}.cv-m{gap:7px 6px}.cv-m li{font-size:12px;gap:3px;letter-spacing:-.05em}.cv-m svg{width:14px;height:14px}.sm .cv-n{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.cv,.cv *{transition:none!important}}
 </style>
@@ -3080,8 +3082,11 @@ function go(i){k=(i+n)%n;C.forEach(function(c,j){var d=(j-k+n)%n;c.classList.tog
 function play(){clearInterval(T);if(seen&&!calm)T=setInterval(function(){go(k+1)},5000)}
 document.getElementById('cvPrev').onclick=function(){go(k-1);play()};document.getElementById('cvNext').onclick=function(){go(k+1);play()};
 if(matchMedia('(hover:hover)').matches){st.addEventListener('mouseenter',function(){clearInterval(T)});st.addEventListener('mouseleave',play)}
-var x0=null,y0=0;st.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY;clearInterval(T)},{passive:true});
-st.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))go(k+(dx<0?1:-1));play()},{passive:true});
+function swipe(el,mv,pv,nx){var x=null,y,d;function end(ok){if(x===null)return;x=null;mv.style.transition='transform .35s cubic-bezier(.2,.7,.2,1)';mv.style.transform='';if(ok&&Math.abs(d)>30)(d<0?nx:pv)();play()}
+el.style.touchAction='pan-y';el.addEventListener('touchstart',function(e){if(e.touches.length>1)return;x=e.touches[0].clientX;y=e.touches[0].clientY;d=0;clearInterval(T);mv.style.transition='none'},{passive:true});
+el.addEventListener('touchmove',function(e){if(x===null)return;var a=e.touches[0].clientX-x,b=e.touches[0].clientY-y;d=Math.abs(a)>Math.abs(b)?a:0;mv.style.transform=d?'translateX('+d*.3+'px)':''},{passive:true});
+el.addEventListener('touchend',function(){end(1)});el.addEventListener('touchcancel',function(){end(0)})}
+swipe(st,st,function(){go(k-1)},function(){go(k+1)});
 if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting;play()},{threshold:.25}).observe(st);else seen=true;
 go(0);play()})();</script>
 </section>
@@ -3142,6 +3147,11 @@ function prev(){if(busy)return;busy=1;tr.style.transition='none';tr.insertBefore
 function play(){clearInterval(T);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)T=setInterval(next,3500)}
 document.getElementById('shsNext').onclick=function(){next();play()};document.getElementById('shsPrev').onclick=function(){prev();play()};
 box.addEventListener('mouseenter',function(){clearInterval(T)});box.addEventListener('mouseleave',play);addEventListener('resize',mark);
+function swipe(el,mv,pv,nx){var x=null,y,d;function end(ok){if(x===null)return;x=null;mv.style.transition='transform .35s cubic-bezier(.2,.7,.2,1)';mv.style.transform='';if(ok&&Math.abs(d)>30)(d<0?nx:pv)();play()}
+el.style.touchAction='pan-y';el.addEventListener('touchstart',function(e){if(e.touches.length>1)return;x=e.touches[0].clientX;y=e.touches[0].clientY;d=0;clearInterval(T);mv.style.transition='none'},{passive:true});
+el.addEventListener('touchmove',function(e){if(x===null)return;var a=e.touches[0].clientX-x,b=e.touches[0].clientY-y;d=Math.abs(a)>Math.abs(b)?a:0;mv.style.transform=d?'translateX('+d*.3+'px)':''},{passive:true});
+el.addEventListener('touchend',function(){end(1)});el.addEventListener('touchcancel',function(){end(0)})}
+swipe(box,tr.parentNode,prev,next);
 tr.insertBefore(tr.lastElementChild,tr.firstElementChild);mark();play();})();</script>
 </section>
 <!-- /교육원의 특별함 -->
